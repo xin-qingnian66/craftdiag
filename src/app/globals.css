@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0d1117;
+  --bg-surface: #161b22;
+  --bg-elevated: #1c222b;
+  --border-subtle: #30363d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --emerald-accent: #10b981;
+  --redstone-alert: #f85149;
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Minecraft-inspired crisp pixel grid with soft edge fade */
+.bg-mc-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 10%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 10%, #000 45%, transparent 100%);
+}
+
+/* Top emerald ambient glow */
+.bg-mc-glow {
+  background:
+    radial-gradient(ellipse 70% 42% at 50% -6%, rgba(16, 185, 129, 0.24), transparent 72%),
+    radial-gradient(ellipse 45% 30% at 85% 12%, rgba(56, 189, 248, 0.09), transparent 70%);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Range slider styling */
+input[type="range"] {
+  accent-color: #10b981;
+}

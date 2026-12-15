@@ -1,0 +1,24 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+## Project Conventions
+
+1. **100% Static Client-Side Export (`output: "export"`)**: Deployed via Cloudflare Pages (`npm run build` -> `out`). Never add server-side backends or upload user logs, `level.dat`, or `.jar` files.
+2. **Keep Tailwind Turbopack Loader**: Keep `turbopack.rules["*.css"]` (`@tailwindcss/turbopack`) in `next.config.ts` and `export const dynamic = "force-static"` in `sitemap.ts` & `robots.ts`. Verify `out/_next/static/chunks/*.css` is > 25 KB after `npm run build`.
+3. **Minimalist Obsidian Aesthetic**: Keep `#0D1117` / `#161B22` / `#10B981`, global background at `z-0`, content wrapper at `z-10`, and concise neutral UI copy across all 7 languages.
+4. **Verification**: Run `npx tsx scripts/verify.ts` and `npm run build` before pushing to `main`.
