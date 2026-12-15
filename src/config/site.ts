@@ -8,27 +8,21 @@ export const SITE_CONFIG = {
   latestMcCodename: "Deep Freeze",
   latestJavaVersion: 25,
 
-  // Set NEXT_PUBLIC_ADSENSE_CLIENT in Vercel env vars once approved (e.g. "ca-pub-xxxxxxxxxxxxxxxx")
+  // Optional: set NEXT_PUBLIC_ADSENSE_CLIENT in Cloudflare Pages env vars when enabled
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
 
-  // Optional: free Web3Forms access key (https://web3forms.com) to receive feedback directly
+  // Optional: free Web3Forms access key (https://web3forms.com) for inline feedback delivery
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
   feedbackEmail: process.env.NEXT_PUBLIC_FEEDBACK_EMAIL || "",
   githubRepoUrl: "https://github.com/xin-qingnian66/craftdiag",
 
-  // Replace these placeholder affiliate URLs with your BisectHosting / Apex Hosting affiliate links
+  // Contextual hosting partner links shown on RAM / CPU OOM guides
   affiliates: {
     primary: {
       name: "BisectHosting",
       baseUrl: "https://www.bisecthosting.com/clients/aff.php?aff=7633",
       promoBadge: "25% OFF FIRST MONTH",
       tagline: "1-Click Modpack Installer · Instant Java 25 Support for MC 26.4",
-    },
-    secondary: {
-      name: "Apex Hosting",
-      baseUrl: "https://apexminecrafthosting.com/?ref=YOUR_AFFILIATE_ID",
-      promoBadge: "24/7 LIVE SUPPORT",
-      tagline: "Low-Latency Global Nodes · Free Modpack Setup",
     },
   },
 } as const;

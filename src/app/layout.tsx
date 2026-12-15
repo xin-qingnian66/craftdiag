@@ -40,11 +40,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — Minecraft Crash Log Analyzer & Server RAM Calculator`,
     description: SITE_CONFIG.description,
+    images: [
+      {
+        url: "/og-preview.png",
+        width: 1280,
+        height: 860,
+        alt: "CraftDiag — Client-side Minecraft Log Analyzer, Mod Diff & RAM Calculator",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Minecraft Crash Log Analyzer & RAM Calculator`,
     description: SITE_CONFIG.description,
+    images: ["/og-preview.png"],
   },
   robots: {
     index: true,

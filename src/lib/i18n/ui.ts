@@ -404,7 +404,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "存檔查版本下 Mod",
       tabRam: "開服記憶體 & 參數",
       commonFixes: "常見報錯速查",
-      allGuides: "全部 20 項 →",
+      allGuides: "全部 25 項 →",
     },
     analyzer: {
       paste: "貼上日誌",
@@ -536,7 +536,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "ワールドMod検索",
       tabRam: "RAM & 起動引数",
       commonFixes: "よくあるエラー対処法",
-      allGuides: "全20件を見る →",
+      allGuides: "全25件を見る →",
     },
     analyzer: {
       paste: "貼り付け",
@@ -668,7 +668,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "Mods por Mundo",
       tabRam: "RAM y Flags",
       commonFixes: "Errores Comunes",
-      allGuides: "Ver las 20 guías →",
+      allGuides: "Ver las 25 guías →",
     },
     analyzer: {
       paste: "Pegar",
@@ -800,7 +800,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "Mods do Mundo",
       tabRam: "RAM e Flags",
       commonFixes: "Erros Frequentes",
-      allGuides: "Ver todos os 20 guias →",
+      allGuides: "Ver todos os 25 guias →",
     },
     analyzer: {
       paste: "Colar",
@@ -932,7 +932,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "Welt Mod-Finder",
       tabRam: "RAM & Flags",
       commonFixes: "Häufige Fehler",
-      allGuides: "Alle 20 Guides →",
+      allGuides: "Alle 25 Guides →",
     },
     analyzer: {
       paste: "Einfügen",

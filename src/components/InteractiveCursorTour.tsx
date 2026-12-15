@@ -73,12 +73,13 @@ export function InteractiveCursorTour({
       }
     }, 100);
 
-    setClicking(false);
+    const resetTimer = window.setTimeout(() => setClicking(false), 0);
     const clickTimer = window.setTimeout(() => setClicking(true), 580);
     const unclickTimer = window.setTimeout(() => setClicking(false), 1100);
 
     return () => {
       window.clearInterval(poll);
+      window.clearTimeout(resetTimer);
       window.clearTimeout(clickTimer);
       window.clearTimeout(unclickTimer);
     };

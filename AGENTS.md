@@ -21,4 +21,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 1. **100% Static Client-Side Export (`output: "export"`)**: Deployed via Cloudflare Pages (`npm run build` -> `out`). Never add server-side backends or upload user logs, `level.dat`, or `.jar` files.
 2. **Keep Tailwind Turbopack Loader**: Keep `turbopack.rules["*.css"]` (`@tailwindcss/turbopack`) in `next.config.ts` and `export const dynamic = "force-static"` in `sitemap.ts` & `robots.ts`. Verify `out/_next/static/chunks/*.css` is > 25 KB after `npm run build`.
 3. **Minimalist Obsidian Aesthetic**: Keep `#0D1117` / `#161B22` / `#10B981`, global background at `z-0`, content wrapper at `z-10`, and concise neutral UI copy across all 7 languages.
-4. **Verification**: Run `npx tsx scripts/verify.ts` and `npm run build` before pushing to `main`.
+4. **Verification**: Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` before pushing to `main`.

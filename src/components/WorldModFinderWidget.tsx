@@ -158,8 +158,11 @@ export function WorldModFinderWidget() {
   );
 
   useEffect(() => {
-    setDownloadsMap({});
-    runSearch(query, mcVersion, loader, category, sortBy, 0);
+    const timer = window.setTimeout(() => {
+      setDownloadsMap({});
+      void runSearch(query, mcVersion, loader, category, sortBy, 0);
+    }, 0);
+    return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mcVersion, loader, category, sortBy]);
 

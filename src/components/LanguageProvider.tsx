@@ -51,24 +51,30 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
+    let nextLang: Lang = "en";
     try {
       // Allow explicit URL override e.g. ?lang=en for screenshots & Reddit links
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
       if (urlLang && VALID_CODES.has(urlLang)) {
-        setLangState(urlLang as Lang);
-        return;
-      }
-
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && VALID_CODES.has(saved)) {
-        setLangState(saved as Lang);
+        nextLang = urlLang as Lang;
       } else {
-        setLangState(detectBrowserLang());
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved && VALID_CODES.has(saved)) {
+          nextLang = saved as Lang;
+        } else {
+          nextLang = detectBrowserLang();
+        }
       }
     } catch {
       // Ignore storage errors
     }
+
+    if (nextLang === "en") return;
+    const rafId = window.requestAnimationFrame(() => {
+      setLangState(nextLang);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   function setLang(next: Lang) {

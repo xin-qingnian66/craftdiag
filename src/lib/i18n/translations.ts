@@ -390,8 +390,8 @@ export const UI_TEXT = {
       tabRam: "Server RAM & Flags Calculator",
       featuredTitle: "Most Frequent Minecraft Crash Guides",
       featuredSub:
-        "Browse step-by-step fixes for 20+ fatal server & modded client errors.",
-      browseAll: "Browse All 20 Guides",
+        "Browse step-by-step fixes for 25+ fatal server & modded client errors.",
+      browseAll: "Browse All 25 Guides",
       faqTitle: "Frequently Asked Questions",
     },
     analyzer: {
@@ -403,7 +403,7 @@ export const UI_TEXT = {
       tryDemo: "Try Demo:",
       privacyNote: "Private & Offline-Safe · Zero Upload",
       quickLookup: "Quick-Lookup Common Errors",
-      viewAll20: "View all 20 error guides →",
+      viewAll20: "View all 25 error guides →",
       confirmed: "Confirmed Root Cause",
       highConf: "High Confidence",
       suspected: "Suspected Cause",
@@ -416,7 +416,7 @@ export const UI_TEXT = {
       copyCmd: "Copy Startup Command",
       unlistedTitle: "Unlisted / Custom Crash Detected",
       unlistedDesc:
-        "This log didn't match one of our 20 standard fatal signatures (or it may be a custom mod bug). We extracted your sanitized environment & core error lines below so you can paste a clean summary into Discord or Reddit without exposing your PC username or IP.",
+        "This log didn't match one of our 25 standard fatal signatures (or it may be a custom mod bug). We extracted your sanitized environment & core error lines below so you can paste a clean summary into Discord or Reddit without exposing your PC username or IP.",
       secondaryTitle: "Secondary Warnings Also Found",
       viewFix: "View Fix →",
       discordTitle: "Sanitized Discord / Reddit Help Card",
@@ -469,7 +469,7 @@ export const UI_TEXT = {
     nav: {
       analyzer: "崩溃日志体检",
       calculator: "开服内存计算",
-      guides: "20大报错库",
+      guides: "25大报错库",
       localBadge: "100% 本地运行",
     },
     home: {
@@ -484,8 +484,8 @@ export const UI_TEXT = {
       tabCrash: "崩溃日志极速体检器",
       tabRam: "开服内存 & 启动参数计算器",
       featuredTitle: "最高频 Minecraft 崩溃修复指南",
-      featuredSub: "内置 20+ 类服务端与模组客户端致命报错的 1-2-3 步人话修法。",
-      browseAll: "查看全部 20 篇排错指南",
+      featuredSub: "内置 25 类服务端与模组客户端致命报错的 1-2-3 步人话修法。",
+      browseAll: "查看全部 25 篇排错指南",
       faqTitle: "常见问题（FAQ）",
     },
     analyzer: {
@@ -497,7 +497,7 @@ export const UI_TEXT = {
       tryDemo: "点此试玩示例:",
       privacyNote: "纯本地隐私保护 · 绝不上传日志",
       quickLookup: "常见报错一键速查",
-      viewAll20: "查看全部 20 篇报错指南 →",
+      viewAll20: "查看全部 25 篇报错指南 →",
       confirmed: "已确诊根因",
       highConf: "高度疑似",
       suspected: "重点嫌疑",
@@ -510,7 +510,7 @@ export const UI_TEXT = {
       copyCmd: "复制启动命令",
       unlistedTitle: "检测到生僻/自定义报错",
       unlistedDesc:
-        "这条日志未命中内置的 20 条常规致命特征（可能是冷门 Mod 的独立 Bug）。我们已自动帮你提取了版本环境、核心报错行，并隐藏了本地电脑用户名和 IP，直接复制下方求助卡发去 Discord/Reddit 即可。",
+        "这条日志未命中内置的 25 条常规致命特征（可能是冷门 Mod 的独立 Bug）。我们已自动帮你提取了版本环境、核心报错行，并隐藏了本地电脑用户名和 IP，直接复制下方求助卡发去 Discord/Reddit 即可。",
       secondaryTitle: "同时发现的次要警告",
       viewFix: "查看修法 →",
       discordTitle: "一键脱敏 Discord / Reddit 求助卡",
