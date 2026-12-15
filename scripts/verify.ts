@@ -96,7 +96,7 @@ async function main() {
     }
   }
 
-  // 1. All 20 crash rules
+  // 1. All 25 crash rules
   for (const rule of CRASH_RULES) {
     const res = analyzeCrashLog(rule.sampleSnippet);
     check(

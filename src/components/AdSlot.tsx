@@ -17,7 +17,7 @@ declare global {
 
 /**
  * Clean AdSense slot that stays completely hidden until NEXT_PUBLIC_ADSENSE_CLIENT
- * is configured in Vercel environment variables.
+ * is configured in Cloudflare Pages environment variables.
  */
 export function AdSlot({
   slotId,
