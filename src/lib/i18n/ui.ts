@@ -140,7 +140,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "Mod Finder",
       tabRam: "RAM & Flags",
       commonFixes: "Common Crash Fixes",
-      allGuides: "All 20 guides →",
+      allGuides: "All 25 guides →",
     },
     analyzer: {
       paste: "Paste",
@@ -272,7 +272,7 @@ export const UI_BUNDLES: Record<Lang, UiBundle> = {
       tabMods: "存档下 Mod",
       tabRam: "内存计算",
       commonFixes: "常见报错",
-      allGuides: "全部 20 项 →",
+      allGuides: "全部 25 项 →",
     },
     analyzer: {
       paste: "粘贴",

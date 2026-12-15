@@ -985,6 +985,231 @@ Name: create:mechanical_crafter`,
       "server-watchdog-tick-timeout",
     ],
   },
+  {
+    id: "region-chunk-corruption",
+    slug: "region-chunk-corruption-eof-zlib",
+    title: "Corrupted World Chunk or Region File (EOFException / ZLIB)",
+    shortTitle: "Corrupted Chunk / Region File",
+    category: "World & Config",
+    loaders: "all",
+    priority: 84,
+    confidence: "confirmed",
+    affiliateTrigger: "none",
+    seoKeywords: [
+      "unexpected end of zlib input stream minecraft",
+      "regionfilestorage eofexception minecraft",
+      "chunk file is in the wrong location fix",
+    ],
+    summary:
+      "A region file (`.mca`) in your world save was truncated or corrupted (usually after an abrupt power loss or full disk), crashing whenever a player enters that area.",
+    whyItHappens:
+      "Minecraft compresses chunk data inside `/world/region/r.X.Z.mca` using ZLIB. If the host crashes mid-save or runs out of disk space, the half-written chunk triggers `EOFException`.",
+    sampleSnippet: `java.io.EOFException: Unexpected end of ZLIB input stream
+\tat java.base/java.util.zip.InflaterInputStream.fill(InflaterInputStream.java:245)
+\tat net.minecraft.world.level.chunk.storage.RegionFileStorage.read(RegionFileStorage.java:88)`,
+    patterns: [
+      /Unexpected end of ZLIB input stream/i,
+      /RegionFileStorage.*EOFException/i,
+      /Chunk file at .* is in the wrong location/i,
+    ],
+    extractCulprit: (_log, slice) => {
+      const mca = slice.match(/r\.-?\d+\.-?\d+\.mca/gi) || [];
+      return dedupeClean(mca);
+    },
+    fixSteps: [
+      "Make a full backup copy of your `/world` folder before attempting repairs.",
+      "Check your host's free disk space first — full disks are the #1 cause of corrupted `.mca` region files.",
+      "Open your world in **MCA Selector** (or run Fenixin's Minecraft Region Fixer) to locate and delete only the single corrupted chunk so Minecraft regenerates it cleanly.",
+    ],
+    faq: [
+      {
+        q: "Do I have to delete the entire region (.mca) file?",
+        a: "Only as a last resort (one `.mca` file covers 512×512 blocks). Using MCA Selector lets you delete just the single broken 16×16 chunk while preserving nearby builds.",
+      },
+    ],
+    relatedSlugs: [
+      "ticking-block-entity-corrupted",
+      "ticking-entity-corrupted",
+      "session-lock-world-in-use",
+    ],
+  },
+  {
+    id: "invalid-heap-32bit-java",
+    slug: "invalid-maximum-heap-size-32bit-java",
+    title: "Invalid Maximum Heap Size or 32-Bit Java Memory Limit",
+    shortTitle: "Invalid -Xmx / 32-Bit Java Cap",
+    category: "Java & Environment",
+    loaders: "all",
+    priority: 97,
+    confidence: "confirmed",
+    affiliateTrigger: "none",
+    seoKeywords: [
+      "invalid maximum heap size xmx minecraft",
+      "the specified size exceeds the maximum representable size",
+      "could not reserve enough space for object heap minecraft",
+    ],
+    summary:
+      "Java rejected your `-Xmx` memory argument before Minecraft could even start — either due to a typo in the flag or because 32-bit (x86) Java is installed instead of 64-bit (x64).",
+    whyItHappens:
+      "32-bit Java cannot allocate more than ~1.5–2 GB of RAM (`exceeds the maximum representable size`). Alternatively, a typo like `-Xmx 8G` (with an extra space) or `-Xmx8GB` (instead of `-Xmx8G`) causes an immediate launch error.",
+    sampleSnippet: `Invalid maximum heap size: -Xmx8192M
+The specified size exceeds the maximum representable size.
+Error: Could not create the Java Virtual Machine.`,
+    patterns: [
+      /Invalid maximum heap size/i,
+      /exceeds the maximum representable size/i,
+      /Could not reserve enough space for .* object heap/i,
+    ],
+    fixSteps: [
+      "Verify your `-Xmx` syntax has NO space and ends with `G` or `M` (correct: `-Xmx8G` or `-Xmx8192M`; wrong: `-Xmx 8G` or `-Xmx8GB`).",
+      "Uninstall 32-bit (x86) Java and install **64-bit (x64 / aarch64) Adoptium Temurin JDK** (Java 25 for MC 26.4, Java 21 for MC 1.21.x).",
+      "Ensure your PC or host actually has enough free physical RAM above what you requested in `-Xmx`.",
+    ],
+    faq: [
+      {
+        q: "How can I check if my Java is 32-bit or 64-bit?",
+        a: "Run `java -version` in a terminal. It must explicitly say `64-Bit Server VM`. If it doesn't say 64-Bit, you are running 32-bit Java.",
+      },
+    ],
+    relatedSlugs: [
+      "unsupported-class-version-69-java-25",
+      "out-of-memory-java-heap-space",
+    ],
+  },
+  {
+    id: "datapack-validation-failed",
+    slug: "datapack-validation-registry-failed",
+    title: "Failed to Load Datapacks or Unbound Worldgen Registry Values",
+    shortTitle: "Datapack / Worldgen Load Failed",
+    category: "World & Config",
+    loaders: "all",
+    priority: 83,
+    confidence: "confirmed",
+    affiliateTrigger: "none",
+    seoKeywords: [
+      "failed to load datapacks cant proceed with server load",
+      "unbound values in registry minecraft",
+      "failed to parse datapack minecraft fix",
+    ],
+    summary:
+      "Minecraft aborted world loading because a datapack or biome/structure mod left broken registry references or incompatible JSON files.",
+    whyItHappens:
+      "Removing a biome/structure mod from an existing world—or installing a datapack made for an older Minecraft pack format (like 1.20 on 1.21/26.4)—breaks worldgen registry validation.",
+    sampleSnippet: `[main/WARN]: Failed to load datapacks, can't proceed with server load. You can either fix your datapacks or reset to vanilla with --safeMode
+java.lang.IllegalStateException: Unbound values in registry ResourceKey[minecraft:root / minecraft:worldgen/biome]`,
+    patterns: [
+      /Failed to load datapacks, can't proceed/i,
+      /Unbound values in registry/i,
+      /Failed to validate datapack/i,
+    ],
+    extractCulprit: (_log, slice) => extractJarNames(slice),
+    fixSteps: [
+      "If you just removed a biome, dimension, or structure mod from an existing save, re-add that mod (removing worldgen mods mid-playthrough breaks saved registries).",
+      "Check `/world/datapacks` and remove outdated datapacks whose `pack.mcmeta` does not support your current Minecraft version.",
+      "To recover vanilla data temporarily, launch once with `--safeMode` (after backing up `/world`).",
+    ],
+    faq: [
+      {
+        q: "Why did this happen when I didn't install any datapacks?",
+        a: "Modern Forge, NeoForge, and Fabric mods bundle recipes, tags, and biomes as internal datapacks inside their `.jar` files.",
+      },
+    ],
+    relatedSlugs: [
+      "corrupted-config-toml-json",
+      "fabric-incompatible-mod-set",
+      "forge-neoforge-missing-dependency",
+    ],
+  },
+  {
+    id: "optifine-modern-mod-conflict",
+    slug: "optifine-mod-conflict-sodium-iris",
+    title: "OptiFine / OptiFabric Mod Conflict Crash",
+    shortTitle: "OptiFine Mod Conflict",
+    category: "Graphics & Client",
+    loaders: ["forge", "neoforge", "fabric"],
+    priority: 87,
+    confidence: "high",
+    affiliateTrigger: "none",
+    seoKeywords: [
+      "optifine crash with mods minecraft",
+      "optifabric mixin crash fix",
+      "replace optifine with sodium iris",
+    ],
+    summary:
+      "OptiFine (or OptiFabric) clashed with modern mods while rewriting Minecraft's rendering classes.",
+    whyItHappens:
+      "OptiFine is closed-source and overwrites large parts of Minecraft's rendering pipeline directly, breaking almost all modern 1.20+ / 1.21+ / 26.4 content and rendering mods (Create, Flywheel, Twilight Forest, Twilight/biome mods).",
+    sampleSnippet: `java.lang.NoSuchMethodError: 'void net.minecraft.client.renderer.block.model.BakedQuad.<init>(int[], int, net.minecraft.core.Direction, net.minecraft.client.renderer.texture.TextureAtlasSprite, boolean, boolean)'
+\tat net.optifine.ConnectedTextures.getConnectedTexture(ConnectedTextures.java:192)`,
+    patterns: [
+      /net\.optifine\./i,
+      /optifabric/i,
+      /OptiFine_[0-9.]+_HD_U/i,
+    ],
+    fixSteps: [
+      "Remove `OptiFine.jar` (and `OptiFabric.jar` if present) from your `/mods` folder.",
+      "For Fabric or NeoForge (1.21+ / 26.4), install **Sodium + Iris Shaders** instead — they deliver higher FPS, full shader support, and far better mod compatibility.",
+      "If you need OptiFine resource-pack features (connected textures / custom entity models), add **Continuity** and **EMF + ETF** from Modrinth.",
+    ],
+    faq: [
+      {
+        q: "Do my existing shader zip files work with Iris?",
+        a: "Yes. Almost all OptiFine shader packs (Complementary, BSL, Bliss, Rethinking Voxels) work directly inside `/shaderpacks` with Iris.",
+      },
+    ],
+    relatedSlugs: [
+      "opengl-glfw-graphics-driver",
+      "mixin-apply-failed",
+      "invalid-dist-dedicated-server",
+    ],
+  },
+  {
+    id: "native-gpu-driver-access-violation",
+    slug: "exception-access-violation-gpu-driver-dll",
+    title: "JVM Native Crash: EXCEPTION_ACCESS_VIOLATION (GPU Driver DLL)",
+    shortTitle: "Native GPU Driver Crash (hs_err_pid)",
+    category: "Graphics & Client",
+    loaders: "all",
+    priority: 93,
+    confidence: "confirmed",
+    affiliateTrigger: "none",
+    seoKeywords: [
+      "exception_access_violation atio6axx.dll minecraft",
+      "nvoglv64.dll minecraft crash fix",
+      "hs_err_pid minecraft exit code -1073741819",
+    ],
+    summary:
+      "Java crashed inside a native Windows graphics driver DLL (`atio6axx.dll` for AMD, `nvoglv64.dll` for NVIDIA, or `ig7icd64.dll` for Intel), creating an `hs_err_pid` file.",
+    whyItHappens:
+      "Corrupted or outdated OpenGL GPU drivers—or laptop integrated graphics hijacking `javaw.exe`—cause a native memory access violation outside Java.",
+    sampleSnippet: `# A fatal error has been detected by the Java Runtime Environment:
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff9a2143bc0, pid=14820, tid=9104
+# Problematic frame:
+# C  [atio6axx.dll+0x193bc0]`,
+    patterns: [
+      /EXCEPTION_ACCESS_VIOLATION/i,
+      /Problematic frame:\s*#?\s*C\s*\[(atio6axx|nvoglv64|ig[0-9a-z]+icd64|lwjgl_opengl)/i,
+    ],
+    extractCulprit: (_log, slice) => {
+      const dll = slice.match(/[A-Za-z0-9_-]+\.dll/gi) || [];
+      return dedupeClean(dll);
+    },
+    fixSteps: [
+      "Check the problematic `.dll` above: `atio6axx.dll` = AMD Radeon, `nvoglv64.dll` = NVIDIA GeForce, `ig*icd64.dll` = Intel Graphics.",
+      "Perform a clean GPU driver install from AMD / NVIDIA / Intel's official site (use DDU or check 'Clean Installation' if updating alone doesn't clear `atio6axx.dll`).",
+      "On dual-GPU laptops, open Windows Settings → System → Display → Graphics and force `javaw.exe` onto your dedicated NVIDIA/AMD GPU.",
+    ],
+    faq: [
+      {
+        q: "Why didn't Minecraft generate a normal crash-report.txt?",
+        a: "Because the crash happened in native C/C++ graphics driver code rather than Java, the JVM writes `hs_err_pidXXXX.log` in the game folder instead.",
+      },
+    ],
+    relatedSlugs: [
+      "opengl-glfw-graphics-driver",
+      "optifine-mod-conflict-sodium-iris",
+    ],
+  },
 ];
 
 export function getRuleBySlug(slug: string): CrashRule | undefined {

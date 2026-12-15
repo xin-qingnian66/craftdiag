@@ -297,6 +297,76 @@ export const RULE_ZH: Record<string, RuleZhTranslation> = {
       "完整重启服务器——切勿使用 /reload 热重载，极易导致内存泄漏和插件崩坏。",
     ],
   },
+  "region-chunk-corruption": {
+    title: "区块或区域存档损坏（EOFException / ZLIB）",
+    shortTitle: "区块存档损坏 (.mca)",
+    category: "存档与配置文件",
+    summary:
+      "世界存档里的某个 .mca 区域文件因突然断电或磁盘写满而损坏，玩家靠近该区域就会崩服。",
+    whyItHappens:
+      "MC 使用 ZLIB 压缩保存区块数据（/world/region/r.X.Z.mca），保存中途崩溃或硬盘满了会留下半截损坏数据。",
+    fixSteps: [
+      "动手前先完整备份整个 /world 存档目录。",
+      "先检查服务器或电脑剩余磁盘空间，硬盘写满是造成 .mca 坏档的首要原因。",
+      "用 MCA Selector 打开存档定位并只删除损坏的那一个 16×16 区块，让游戏重新生成该区块即可。",
+    ],
+  },
+  "invalid-heap-32bit-java": {
+    title: "最大堆内存参数无效或误装 32 位 Java",
+    shortTitle: "-Xmx 参数错误 / 32位 Java",
+    category: "Java 与运行环境",
+    summary:
+      "Java 在启动前直接拒绝了 -Xmx 内存参数：通常是参数格式写错，或误装了最多只支持约 1.5GB 的 32 位 Java。",
+    whyItHappens:
+      "32 位（x86）Java 无法分配超过约 2GB 内存；或者启动脚本里把 -Xmx8G 误写成了带空格的 -Xmx 8G 或 -Xmx8GB。",
+    fixSteps: [
+      "检查 -Xmx 参数格式：中间不能有空格，结尾只能用 G 或 M（正确：-Xmx8G 或 -Xmx8192M）。",
+      "卸载 32 位 Java，重装 64 位（x64）Adoptium Temurin JDK（MC 26.4 装 Java 25，1.21.x 装 Java 21）。",
+      "确认机器剩余可用物理内存大于 -Xmx 设定的数值。",
+    ],
+  },
+  "datapack-validation-failed": {
+    title: "数据包或世界生成注册表校验失败（Datapack Failed）",
+    shortTitle: "数据包 / 地形注册表损坏",
+    category: "存档与配置文件",
+    summary:
+      "某个数据包或地形/群系 Mod 存在版本不兼容或残留注册表引用，导致存档无法加载。",
+    whyItHappens:
+      "中途从旧存档删掉了群系/维度类 Mod，或者放入了旧版本格式的数据包，都会触发 Unbound values in registry。",
+    fixSteps: [
+      "如果你刚从旧存档里删掉了某个地形/群系/结构 Mod，把它重新装回去即可恢复进档。",
+      "检查 /world/datapacks 目录，移走不支持当前 MC 版本的旧数据包。",
+      "备份存档后，可临时加上 --safeMode 参数启动以跳过损坏的数据包。",
+    ],
+  },
+  "optifine-modern-mod-conflict": {
+    title: "OptiFine（高清修复）与现代模组冲突崩溃",
+    shortTitle: "OptiFine 模组冲突",
+    category: "显卡与客户端",
+    summary:
+      "OptiFine（或 OptiFabric）改写底层渲染类时与其他现代模组发生冲突。",
+    whyItHappens:
+      "OptiFine 闭源且大面积覆盖原版渲染代码，在 1.20+ / 1.21+ / 26.4 中与机械动力（Create）、Flywheel 等绝大多数模组不兼容。",
+    fixSteps: [
+      "从 /mods 文件夹移出 OptiFine.jar（及 OptiFabric.jar）。",
+      "改用现代替代组合：Fabric / NeoForge 安装 Sodium + Iris Shaders（帧率更高、支持全部主流光影且兼容性好）。",
+      "若需要连接纹理或自定义实体模型，可在 Modrinth 补装 Continuity 与 EMF + ETF。",
+    ],
+  },
+  "native-gpu-driver-access-violation": {
+    title: "显卡驱动底层崩溃（EXCEPTION_ACCESS_VIOLATION / hs_err_pid）",
+    shortTitle: "显卡驱动 DLL 崩溃",
+    category: "显卡与客户端",
+    summary:
+      "Java 在调用 Windows 显卡驱动底层 DLL（AMD 的 atio6axx.dll、NVIDIA 的 nvoglv64.dll 或 Intel 核显驱动）时发生内存访问违规。",
+    whyItHappens:
+      "OpenGL 显卡驱动损坏/过旧，或双显卡笔记本把 javaw.exe 分配给了有问题的核显驱动。",
+    fixSteps: [
+      "对照报错里的 DLL 名称：atio6axx.dll 为 AMD 显卡，nvoglv64.dll 为 NVIDIA 显卡，ig*icd64.dll 为 Intel 核显。",
+      "去显卡官网下载最新驱动并勾选「清洁安装」（AMD 顽固报 atio6axx.dll 时建议用 DDU 卸载旧驱动后重装）。",
+      "双显卡笔记本在「Windows 设置 → 系统 → 屏幕 → 图形」中把 javaw.exe 强制指定为高性能独显。",
+    ],
+  },
 };
 
 export const UI_TEXT = {

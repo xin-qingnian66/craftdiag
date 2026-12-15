@@ -6,9 +6,9 @@ import { ErrorCategory } from "@/lib/crash/types";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
-  title: "20 Common Minecraft Crash Errors & Instant Fixes (26.4 / Java 25)",
+  title: "25 Common Minecraft Crash Errors & Instant Fixes (26.4 / Java 25)",
   description:
-    "Browse step-by-step troubleshooting guides for the 20 most frequent Minecraft server & modded client crashes across Fabric, NeoForge, Forge, and Paper.",
+    "Browse step-by-step troubleshooting guides for the 25 most frequent Minecraft server & modded client crashes across Fabric, NeoForge, Forge, and Paper.",
 };
 
 const CATEGORY_ORDER: ErrorCategory[] = [

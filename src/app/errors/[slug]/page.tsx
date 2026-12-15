@@ -252,7 +252,7 @@ export default async function ErrorGuideDetailPage({
           className="inline-flex items-center gap-1.5 text-sm text-[#8B949E] hover:text-emerald-400 transition"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to all 20 Minecraft Crash Guides</span>
+          <span>Back to all {CRASH_RULES.length} Minecraft Crash Guides</span>
         </Link>
       </div>
     </div>
