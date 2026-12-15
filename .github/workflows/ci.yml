@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-build:
+    name: Typecheck, Test & Static Export
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run verification suite
+        run: npm test
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Assert compiled Tailwind CSS bundle size
+        run: |
+          CSS_FILE=$(ls out/_next/static/chunks/*.css | head -n 1)
+          SIZE=$(wc -c < "$CSS_FILE")
+          echo "Compiled CSS: $CSS_FILE ($SIZE bytes)"
+          if [ "$SIZE" -lt 25000 ]; then
+            echo "Error: Tailwind CSS bundle looks stripped ($SIZE bytes)"
+            exit 1
+          fi
