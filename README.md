@@ -1,12 +1,15 @@
 # CraftDiag
 
 [![CI](https://github.com/xin-qingnian66/craftdiag/actions/workflows/ci.yml/badge.svg)](https://github.com/xin-qingnian66/craftdiag/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/xin-qingnian66/craftdiag?color=10B981)](https://github.com/xin-qingnian66/craftdiag/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](./LICENSE)
 [![Live Site](https://img.shields.io/badge/Live-craftdiag.pages.dev-0D1117?logo=cloudflarepages)](https://craftdiag.pages.dev)
 
 Client-side Minecraft log analyzer, mod diff / 50-50 troubleshooter, Modrinth version matcher, and server RAM & JVM flags calculator — updated for **Minecraft 26.4 (Java 25)**.
 
 **Live site:** https://craftdiag.pages.dev
+
+![CraftDiag Live Preview](./docs/preview.png)
 
 All log parsing, privacy redaction, `level.dat` GZip/NBT decoding, and `.jar` SHA-1 hashing run **100% locally in your browser**. Your logs, saves, and mod files are never uploaded to a server.
 
@@ -48,9 +51,12 @@ npm test
 npm run build
 ```
 
-## Contributing
+## Contributing & Security
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on adding crash signatures, translations, or bug fixes.
+- Contribution workflow & adding crash rules: [CONTRIBUTING.md](./CONTRIBUTING.md)
+- Release history: [CHANGELOG.md](./CHANGELOG.md)
+- Security & privacy policy: [SECURITY.md](./SECURITY.md)
+- Community standards: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 
 ## License
 
