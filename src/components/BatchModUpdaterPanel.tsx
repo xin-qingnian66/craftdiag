@@ -20,6 +20,7 @@ import {
   computeSha1Hex,
 } from "@/lib/world/modUpdater";
 import { useLang } from "./LanguageProvider";
+import { CopyButton } from "./CopyButton";
 
 const QUICK_VERSIONS = ["26.4", "1.21.4", "1.21.1", "1.20.1", "1.19.2", "1.18.2"];
 
@@ -79,6 +80,7 @@ export function BatchModUpdaterPanel({
   >([]);
   const [results, setResults] = useState<CheckedModUpdate[]>([]);
   const [loading, setLoading] = useState(false);
+  const [onlyUpdates, setOnlyUpdates] = useState(false);
   const [progressText, setProgressText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -305,11 +307,37 @@ export function BatchModUpdaterPanel({
                 {isZh ? "个 Modrinth 未收录" : "not on Modrinth"}
               </span>
             )}
+
+            {updates.length > 0 && (
+              <div className="ml-auto flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setOnlyUpdates((v) => !v)}
+                  className={`rounded border px-2.5 py-1 transition cursor-pointer ${
+                    onlyUpdates
+                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
+                      : "border-[#30363D] bg-[#161B22] text-[#8B949E] hover:text-[#E6EDF3]"
+                  }`}
+                >
+                  {isZh ? "只看可更新" : "Updates Only"}
+                </button>
+                <CopyButton
+                  text={updates
+                    .map((u) => u.downloadUrl)
+                    .filter(Boolean)
+                    .join("\n")}
+                  label={isZh ? "复制全部下载链接" : "Copy Update URLs"}
+                  copiedLabel={isZh ? "已复制" : "Copied"}
+                  size="xs"
+                  variant="secondary"
+                />
+              </div>
+            )}
           </div>
 
           {/* Mod Update List */}
           <div className="space-y-2">
-            {results.map((item) => (
+            {(onlyUpdates ? updates : results).map((item) => (
               <div
                 key={`${item.fileName}-${item.sha1}`}
                 className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 ${
