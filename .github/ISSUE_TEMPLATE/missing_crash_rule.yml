@@ -1,0 +1,36 @@
+name: Missing Crash or Log Signature
+description: Submit an unrecognized crash-report.txt or silent latest.log error so we can add a rule
+title: "[Crash Rule] "
+labels: ["crash-rule", "enhancement"]
+body:
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod Loader / Server Core
+      options:
+        - Fabric / Quilt
+        - NeoForge
+        - Forge
+        - Paper / Purpur / Spigot
+        - Vanilla
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft & Java Version
+      placeholder: "e.g. MC 26.4 (Java 25) or MC 1.21.4 (Java 21)"
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Redacted Error Snippet
+      description: Paste the relevant stack trace or [ERROR]/[WARN] lines (remove personal usernames, IPs, or session tokens first).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Known Cause / Fix (Optional)
+      description: If you already figured out which mod or setting caused it, share the fix here.
